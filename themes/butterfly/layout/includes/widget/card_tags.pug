@@ -11,6 +11,6 @@ if theme.aside.card_tags.enable
       - const visibleTags = limit > 0 ? orderedTags.slice(0, limit) : orderedTags
       nav.card-tag-cloud.observatory-tag-cloud(aria-label='常用标签')
         each item in visibleTags
-          a.observatory-tag-chip(class=tagTone(item.name) href=url_for(item.path))
+          a.observatory-tag-chip(class=tagTone(item.name) href=archiveFilterUrl({ tag: item.name }))
             span.observatory-tag-chip__signal(aria-hidden='true')
             span= item.name

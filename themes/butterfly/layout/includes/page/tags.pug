@@ -1,20 +1,7 @@
-section.taxonomy-hub.taxonomy-hub--tags(aria-labelledby='tag-index-title')
-  header.taxonomy-hub__header
-    .taxonomy-hub__copy
-      span.taxonomy-hub__kicker TAGS
-      h1#tag-index-title 标签索引
-      p 按技术栈、工具与具体问题场景检索文章。
-    .taxonomy-hub__metric
-      strong= site.tags.length
-      span 个标签
-
-  if site.tags.length
-    nav.tag-index-grid(aria-label='全部标签')
-      each item in site.tags.sort('name', 1).data
-        a.tag-index-item(class=tagTone(item.name) href=url_for(item.path))
-          span.tag-index-item__name= item.name
-          span.tag-index-item__count= item.length
-  else
-    .taxonomy-empty
-      i.fas.fa-tags(aria-hidden='true')
-      p 暂无标签。
+section.taxonomy-hub.taxonomy-redirect(aria-labelledby='tag-redirect-title')
+  span.taxonomy-hub__kicker ARCHIVE · REDIRECT
+  h1#tag-redirect-title 标签已合并至归档页
+  p 正在前往归档与检索页面，按标签和分类组合筛选全部文章。
+  a.taxonomy-redirect__action(href=archiveFilterUrl({ section: 'tags' }))
+    span 前往归档页
+    span(aria-hidden='true') →

@@ -1,12 +1,12 @@
 extends includes/layout.pug
 
 block content
-  if theme.tag_ui == 'index'
-    include ./includes/mixins/indexPostUI.pug
-    +indexPostUI
-  else
-    include ./includes/mixins/article-sort.pug
-    #tag
-      .article-sort-title= _p('page.tag') + ' - ' + page.tag
-      +articleSort(page.posts)
-      include includes/pagination.pug
+  - const redirectUrl = archiveFilterUrl({ tag: page.tag })
+  #tag
+    section.taxonomy-hub.taxonomy-redirect(aria-labelledby='tag-item-redirect-title')
+      span.taxonomy-hub__kicker TAG · REDIRECT
+      h1#tag-item-redirect-title= `标签「${page.tag}」已合并至归档检索`
+      p 正在跳转到归档页并自动筛选该标签下的文章。
+      a.taxonomy-redirect__action(href=redirectUrl)
+        span= `在归档中查看「${page.tag}」`
+        span(aria-hidden='true') →

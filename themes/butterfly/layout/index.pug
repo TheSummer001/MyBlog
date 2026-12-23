@@ -12,9 +12,8 @@ block content
       p.blog-intro__desc 记录 Java 后端、AI 应用落地与日常工程实践，尽量交代问题上下文、排查路径与方案取舍。
       .blog-intro__footer
         nav.blog-intro__links(aria-label='快捷入口')
-          a(href=url_for('/archives/')) 归档
-          a(href=url_for('/categories/')) 分类
-          a(href=url_for('/tags/')) 标签
+          a(href=archiveFilterUrl()) 归档
+          a(href=url_for('/links/')) 友链
           a(href=url_for('/about/')) 关于
         if theme.portal && theme.portal.enable
           a.blog-intro__portal(href=theme.portal.url target='_blank' rel='noopener noreferrer')

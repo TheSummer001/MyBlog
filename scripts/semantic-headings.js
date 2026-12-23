@@ -9,7 +9,7 @@ const replaceHeadingTag = (html, selectorPattern, fromLevel, toLevel) => {
 }
 
 hexo.extend.filter.register('after_render:html', html => {
-  const hasPrimaryContentHeading = /class="[^"]*(?:observatory-hero|taxonomy-archive-heading|taxonomy-hub)[^"]*"/i.test(html)
+  const hasPrimaryContentHeading = /class="[^"]*(?:observatory-hero|taxonomy-archive-heading|taxonomy-hub|archive-hub)[^"]*"/i.test(html)
   if (hasPrimaryContentHeading) {
     html = replaceHeadingTag(html, '\\s+id="site-title"', 1, 2)
     html = replaceHeadingTag(html, '\\s+class="title-seo"', 1, 2)

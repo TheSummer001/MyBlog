@@ -2,7 +2,91 @@ extends includes/layout.pug
 
 block content
   include ./includes/mixins/article-sort.pug
-  #archive
-    .article-sort-title= `${_p('page.articles')} - ${getArchiveLength()}`
-    +articleSort(page.posts)
-    include includes/pagination.pug
+  - const archivePosts = page.posts
+  - const totalCount = archivePosts && archivePosts.length ? archivePosts.length : 0
+  - const isPeriodArchive = Boolean(page.year)
+  - const paddedMonth = page.month ? String(page.month).padStart(2, '0') : ''
+  - const periodLabel = page.year && page.month ? `${page.year} 年 ${paddedMonth} 月` : (page.year ? `${page.year} 年` : '')
+  - const { categories, tags } = collectArchiveTaxonomies(archivePosts)
+  - const allArchiveUrl = archiveFilterUrl()
+
+  #archive.archive-hub(
+    data-archive-root=''
+    data-archive-total=totalCount
+    data-archive-scope=isPeriodArchive ? 'period' : 'all'
+    data-archive-period=periodLabel
+  )
+    header.archive-hub__header
+      .archive-hub__copy
+        span.archive-hub__kicker= isPeriodArchive ? `ARCHIVE · ${page.year}${paddedMonth ? '-' + paddedMonth : ''}` : 'ARCHIVE · INDEX'
+        h1.archive-hub__title= isPeriodArchive ? `${periodLabel}归档` : '归档与检索'
+      .archive-hub__aside
+        .archive-hub__metric(aria-label=`当前显示 ${totalCount} 篇，共 ${totalCount} 篇文章`)
+          strong(data-archive-visible-count='')= totalCount
+          span= `/ ${totalCount} 篇`
+        if isPeriodArchive
+          a.archive-hub__scope-link(href=allArchiveUrl)
+            span 查看全部归档
+            span(aria-hidden='true') →
+
+    if categories.length || tags.length
+      section.archive-filter(aria-label='文章分类与标签筛选')
+        if categories.length
+          .archive-filter__group#archive-categories
+            .archive-filter__label
+              span.archive-filter__label-text 分类
+              span.archive-filter__label-count= categories.length
+            .archive-filter__options(role='group' aria-label='按分类筛选')
+              button.archive-chip.archive-chip--all.is-active(
+                type='button'
+                data-filter-reset-category=''
+                aria-pressed='true'
+              )
+                span.archive-chip__name 全部
+                span.archive-chip__count(data-chip-count='')= totalCount
+              each cat in categories
+                button.archive-chip.archive-chip--category(
+                  type='button'
+                  data-filter-category=cat.name
+                  aria-pressed='false'
+                )
+                  span.archive-chip__name= cat.name
+                  span.archive-chip__count(data-chip-count='')= cat.count
+
+        if tags.length
+          .archive-filter__group#archive-tags
+            .archive-filter__label
+              span.archive-filter__label-text 标签
+              span.archive-filter__label-count= tags.length
+            .archive-filter__options.archive-filter__options--tags(role='group' aria-label='按标签组合筛选')
+              each tag in tags
+                button.archive-chip.archive-chip--tag(
+                  type='button'
+                  class=tagTone(tag.name)
+                  data-filter-tag=tag.name
+                  aria-pressed='false'
+                )
+                  span.archive-chip__name= tag.name
+                  span.archive-chip__count(data-chip-count='')= tag.count
+
+        .archive-filter__bar(data-archive-status-bar='')
+          .archive-filter__status(aria-live='polite')
+            span.archive-filter__summary(data-archive-summary='')= `全部文章 · 共 ${totalCount} 篇`
+            .archive-filter__active-pills(data-archive-active-pills='' hidden)
+          button.archive-filter__reset(
+            type='button'
+            data-archive-reset=''
+            disabled
+          )
+            i.fas.fa-rotate-left(aria-hidden='true')
+            span 重置筛选
+
+    +articleSort(archivePosts)
+
+    .archive-empty(data-archive-empty='' hidden)
+      p.archive-empty__title 没有符合当前条件的文章
+      p.archive-empty__desc(data-archive-empty-desc='') 试试取消部分筛选条件，或重置后浏览全部文章。
+      button.archive-empty__action(type='button' data-archive-reset='') 重置全部筛选
+
+    if page.total > 1
+      include includes/pagination.pug

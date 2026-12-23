@@ -8,7 +8,7 @@ mixin indexPostUI()
   - const taxonomySource = isTagArchive ? site.tags : site.categories
   - const taxonomyItem = isTaxonomyArchive && taxonomySource && taxonomySource.data ? taxonomySource.data.find(item => item.name === taxonomyName) : null
   - const taxonomyCount = taxonomyItem ? taxonomyItem.length : page.posts.data.length
-  - const taxonomyRoot = isTagArchive ? '/tags/' : '/categories/'
+  - const taxonomyRoot = archiveFilterUrl({ section: isTagArchive ? 'tags' : 'categories' })
   #recent-posts.recent-posts.nc(class=masonryLayoutClass)
     if isTaxonomyArchive
       header.taxonomy-archive-heading
@@ -71,7 +71,7 @@ mixin indexPostUI()
                   span.article-meta-separator ·
                   each item, index in article.categories.data
                     i.fas.fa-inbox
-                    a(href=url_for(item.path)).article-meta__categories #[=item.name]
+                    a(href=archiveFilterUrl({ category: item.name })).article-meta__categories #[=item.name]
                     if index < article.categories.data.length - 1
                       i.fas.fa-angle-right.article-meta-link
               mixin countBlockInIndex
@@ -135,7 +135,7 @@ mixin indexPostUI()
                   - const isCurrentTag = isTagArchive && page.tag === item.name
                   a.article-tag-chip(
                     class=[tagTone(item.name), isCurrentTag ? 'is-current' : '']
-                    href=url_for(item.path)
+                    href=archiveFilterUrl({ tag: item.name })
                     aria-current=isCurrentTag ? 'page' : false
                   )
                     span= item.name

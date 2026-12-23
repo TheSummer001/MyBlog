@@ -30,8 +30,6 @@ portal:
 menu:
     首页: / || fas fa-home
     归档: /archives/ || fas fa-archive
-    标签: /tags/ || fas fa-tags
-    分类: /categories/ || fas fa-folder-open
     友链: /links/ || fas fa-link
     订阅: /rss2.xml || fas fa-rss
     关于: /about/ || fas fa-heart
@@ -298,8 +296,8 @@ aside:
     position: right
     display:
         archive: true
-        tag: true
-        category: true
+        tag: false
+        category: false
     card_author:
         enable: true
         description: 后端开发工程师，记录真实系统中的排查、设计与实现。
@@ -1089,6 +1087,7 @@ inject:
 
         - <script src="/js/runtime.js"></script>
         - <script src="/js/observatory-theme.js"></script>
+        - <script src="/js/archive-filter.js"></script>
         - <script src="/js/friends.js"></script>
 
 # CDN Settings

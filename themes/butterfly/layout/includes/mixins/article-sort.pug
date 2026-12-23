@@ -1,14 +1,29 @@
 mixin articleSort(posts)
-  .article-sort
+  .article-sort(data-archive-list='')
     - let year
+    - const yearCounts = new Map()
+    - posts.forEach(article => {
+    -   const y = date(article.date, 'YYYY')
+    -   yearCounts.set(y, (yearCounts.get(y) || 0) + 1)
+    - })
     - posts.forEach(article => {
       - const tempYear = date(article.date, 'YYYY')
       - const noCoverClass = article.cover === false || !theme.cover.archives_enable ? 'no-article-cover' : ''
       - const title = article.title || _p('no_title')
+      - const catNames = article.categories && article.categories.data ? article.categories.data.map(item => item.name).filter(Boolean) : []
+      - const tagNames = article.tags && article.tags.data ? article.tags.data.map(item => item.name).filter(Boolean) : []
       if tempYear !== year
         - year = tempYear
-        .article-sort-item.year= year
-      .article-sort-item(class=noCoverClass)
+        .article-sort-item.year(data-archive-year-heading=year)
+          span.article-sort-year-label= year
+          span.article-sort-year-count(data-archive-year-count=year)= `${yearCounts.get(year)} 篇`
+      .article-sort-item(
+        class=noCoverClass
+        data-archive-item=''
+        data-archive-year=tempYear
+        data-categories=JSON.stringify(catNames)
+        data-tags=JSON.stringify(tagNames)
+      )
         if article.cover && theme.cover.archives_enable
           a.article-sort-item-img(href=url_for(article.path) title=title)
             if article.cover_type === 'img'
@@ -19,5 +34,20 @@ mixin articleSort(posts)
           .article-sort-item-time
             i.far.fa-calendar-alt
             time.post-meta-date-created(datetime=date_xml(article.date) title=_p('post.created') + ' ' + full_date(article.date))= date(article.date, config.date_format)
-          a.article-sort-item-title(href=url_for(article.path) title=title)= title
+          .article-sort-item-body
+            a.article-sort-item-title(href=url_for(article.path) title=title)= title
+            if catNames.length || tagNames.length
+              .article-sort-item-meta
+                each catName in catNames
+                  button.article-sort-cat(
+                    type='button'
+                    data-inline-category=catName
+                    title=`按分类「${catName}」筛选`
+                  )= catName
+                each tagName in tagNames
+                  button.article-sort-tag(
+                    type='button'
+                    data-inline-tag=tagName
+                    title=`按标签「${tagName}」筛选`
+                  )= `#${tagName}`
     - })

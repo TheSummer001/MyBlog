@@ -1,12 +1,12 @@
 extends includes/layout.pug
 
 block content
-  if theme.category_ui == 'index'
-    include ./includes/mixins/indexPostUI.pug
-    +indexPostUI
-  else
-    include ./includes/mixins/article-sort.pug
-    #category
-      .article-sort-title= _p('page.category') + ' - ' + page.category
-      +articleSort(page.posts)
-      include includes/pagination.pug
+  - const redirectUrl = archiveFilterUrl({ category: page.category })
+  #category
+    section.taxonomy-hub.taxonomy-redirect(aria-labelledby='category-item-redirect-title')
+      span.taxonomy-hub__kicker CATEGORY · REDIRECT
+      h1#category-item-redirect-title= `分类「${page.category}」已合并至归档检索`
+      p 正在跳转到归档页并自动筛选该分类下的文章。
+      a.taxonomy-redirect__action(href=redirectUrl)
+        span= `在归档中查看「${page.category}」`
+        span(aria-hidden='true') →

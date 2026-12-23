@@ -15,7 +15,7 @@ block content
       if (page.tags.length > 0 && theme.post_meta.post.tags)
         .post-meta__tag-list
           each item in page.tags.data
-            a.post-meta__tags(class=tagTone(item.name) href=url_for(item.path))
+            a.post-meta__tags(class=tagTone(item.name) href=archiveFilterUrl({ tag: item.name }))
               span.post-meta__tag-signal(aria-hidden='true')
               span= item.name
       include includes/third-party/share/index.pug

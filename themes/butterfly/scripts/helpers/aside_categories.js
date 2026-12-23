@@ -13,7 +13,16 @@ hexo.extend.helper.register('aside_categories', function (categories, options = 
   const depth = options.depth ? parseInt(options.depth, 10) : 0
   const orderby = options.orderby || 'name'
   const order = options.order || 1
-  const categoryDir = this.url_for(config.category_dir)
+  const archiveBase = this.url_for(config.archive_dir || 'archives').replace(/\/?$/, '/')
+  const buildCategoryHref = name => {
+    if (typeof this.archiveFilterUrl === 'function') {
+      return this.archiveFilterUrl({ category: name })
+    }
+    return `${archiveBase}?category=${encodeURIComponent(name)}`
+  }
+  const categoriesAnchorHref = typeof this.archiveFilterUrl === 'function'
+    ? this.archiveFilterUrl({ section: 'categories' })
+    : `${archiveBase}#archive-categories`
   const limit = options.limit === 0 ? categories.length : (options.limit || categories.length)
   const isExpand = options.expand !== 'none'
   const expandClass = isExpand && options.expand === true ? 'expand' : ''
@@ -58,7 +67,7 @@ hexo.extend.helper.register('aside_categories', function (categories, options = 
           const isTopLevel = parentId === 'root'
           const parentClass = isExpand && isTopLevel && child ? 'parent' : ''
           result += `<li class="card-category-list-item ${parentClass}">`
-          result += `<a class="card-category-list-link" href="${this.url_for(cat.path)}">`
+          result += `<a class="card-category-list-link" href="${buildCategoryHref(cat.name)}">`
           result += `<span class="card-category-list-name">${cat.name}</span>`
 
           if (showCount) {
@@ -85,7 +94,7 @@ hexo.extend.helper.register('aside_categories', function (categories, options = 
   const list = hierarchicalList(limit)
 
   const moreButton = categories.length > limit
-    ? `<a class="card-more-btn" href="${categoryDir}/" title="${buttonLabel}">
+    ? `<a class="card-more-btn" href="${categoriesAnchorHref}" title="${buttonLabel}">
       <i class="fas fa-angle-right"></i></a>`
     : ''
 
