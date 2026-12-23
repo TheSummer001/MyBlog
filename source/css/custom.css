@@ -1,5 +1,5 @@
 /* ==================================
-   Custom functional overrides (RightMenu & Love Widget)
+   Custom functional overrides (RightMenu)
    Visual tokens are owned by observatory.css.
    ================================== */
 
@@ -79,54 +79,4 @@
   .rightMenu-group.hide {
     display: none;
   }
-}
-
-/* Custom sidebar love timer widget */
-.card-love .couple-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.card-love .couple-pic {
-  width: 52px;
-  height: 52px;
-  padding: 2px;
-  border: 1px solid var(--sj-border, rgba(23, 27, 36, 0.12));
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.card-love .couple-heart {
-  margin: 0 14px;
-  color: var(--sj-coral, #ff695b) !important;
-  font-size: 1.35rem !important;
-  vertical-align: middle;
-}
-
-#love-time {
-  text-align: center;
-  font-size: 13px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.love-text {
-  margin-bottom: 4px;
-  color: var(--sj-text-muted, #6b7280);
-  font-size: 12px;
-}
-
-.love-timer {
-  font-family: var(--sj-font-mono, ui-monospace, monospace);
-  font-variant-numeric: tabular-nums;
-  color: var(--sj-text-secondary, #4b5563);
-}
-
-.love-timer span {
-  margin: 0 2px;
-  color: var(--sj-text, #171b24);
-  font-size: 14px;
-  font-weight: 650;
 }

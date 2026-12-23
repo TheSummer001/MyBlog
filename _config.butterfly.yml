@@ -1088,8 +1088,6 @@ inject:
         - <script src="/js/rightmenu.js"></script>
 
         - <script src="/js/runtime.js"></script>
-
-        - <script src="/js/love_time.js"></script>
         - <script src="/js/observatory-theme.js"></script>
         - <script src="/js/friends.js"></script>
 
