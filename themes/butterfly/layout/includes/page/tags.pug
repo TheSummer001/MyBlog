@@ -1,21 +1,20 @@
 section.taxonomy-hub.taxonomy-hub--tags(aria-labelledby='tag-index-title')
   header.taxonomy-hub__header
     .taxonomy-hub__copy
-      span.taxonomy-hub__kicker SIGNAL SPECTRUM
+      span.taxonomy-hub__kicker TAGS
       h1#tag-index-title 标签索引
-      p 用标签定位具体技术、工具与问题场景。
+      p 按技术栈、工具与具体问题场景检索文章。
     .taxonomy-hub__metric
       strong= site.tags.length
-      span 个可检索标签
+      span 个标签
 
   if site.tags.length
     nav.tag-index-grid(aria-label='全部标签')
       each item in site.tags.sort('name', 1).data
         a.tag-index-item(class=tagTone(item.name) href=url_for(item.path))
-          span.tag-index-item__signal(aria-hidden='true')
           span.tag-index-item__name= item.name
-          span.tag-index-item__count= item.length + ' 篇'
+          span.tag-index-item__count= item.length
   else
     .taxonomy-empty
-      i.fas.fa-satellite-dish(aria-hidden='true')
-      p 暂无可检索标签。
+      i.fas.fa-tags(aria-hidden='true')
+      p 暂无标签。

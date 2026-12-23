@@ -108,7 +108,7 @@ const renderFriends = () => {
           <span></span>
         </span>
         <div>
-          <h2 id="friends-empty-title">观测信号等待接入</h2>
+          <h2 id="friends-empty-title">友链收录中</h2>
           <p>这里还没有公开的友链。欢迎带着你的个人博客来信交流。</p>
         </div>
       </section>`

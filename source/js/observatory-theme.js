@@ -6,7 +6,25 @@
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
     toggle.setAttribute('aria-label', isDark ? '切换到日间模式' : '切换到夜间模式')
     toggle.setAttribute('title', isDark ? '切换到日间模式' : '切换到夜间模式')
-    toggle.innerHTML = `<i class="fas ${isDark ? 'fa-moon' : 'fa-sun'}"></i>`
+    toggle.innerHTML = `<i class="fas ${isDark ? 'fa-moon' : 'fa-sun'}" aria-hidden="true"></i>`
+  }
+
+  const syncActiveNav = () => {
+    const currentPath = window.location.pathname.replace(/index\.html$/, '') || '/'
+    const links = document.querySelectorAll('#nav .menus_items a.site-page')
+    links.forEach(link => {
+      const href = link.getAttribute('href')
+      if (!href || href.startsWith('http')) return
+      const normalized = href.replace(/index\.html$/, '') || '/'
+      const isActive = normalized === '/'
+        ? currentPath === '/'
+        : currentPath.startsWith(normalized)
+      if (isActive) {
+        link.setAttribute('aria-current', 'page')
+      } else {
+        link.removeAttribute('aria-current')
+      }
+    })
   }
 
   const bindToggle = () => {
@@ -43,6 +61,7 @@
   const init = () => {
     bindToggle()
     syncToggle()
+    syncActiveNav()
   }
 
   new MutationObserver(syncToggle).observe(document.documentElement, {

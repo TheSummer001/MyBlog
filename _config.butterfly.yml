@@ -43,7 +43,7 @@ menu:
 code_blocks:
     # Code block theme: darker / pale night / light / ocean / false
     theme: light
-    macStyle: true
+    macStyle: false
     # Code block height limit (unit: px)
     height_limit: false
     word_wrap: false
@@ -76,10 +76,10 @@ avatar:
     effect: false
 
 # Disable all banner images
-disable_top_img: false
+disable_top_img: true
 
 # If the banner of page not setting, it will show the default_top_img
-default_top_img: /img/hero-observatory.jpg
+default_top_img:
 
 # The banner image of index page
 index_img: false
@@ -165,9 +165,9 @@ index_top_img_height:
 
 # The subtitle on homepage
 subtitle:
-    enable: true
+    enable: false
     # Typewriter Effect
-    effect: true
+    effect: false
     # Customize typed.js
     # https://github.com/mattboldt/typed.js/#customization
     typed_option:
@@ -179,14 +179,10 @@ subtitle:
     # 1 - hitokoto.cn
     # 2 - https://api.aa1.cn/doc/yiyan.html
     # 3 - jinrishici.com
-    source: 2
+    source: false
     # If you close the typewriter effect, the subtitle will only show the first line of sub
     sub:
-        - "莫等闲，白了少年头，空悲切。"
-        - "这个博客没有任何内容，只有帅气的博主。"
-        - "不停做，不停错，不停改。"
-        - "山不见我，我自去见山。"
-        - "正在加载博主的智慧..."
+        - "把线上问题，拆成可以复现的答案。"
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -845,10 +841,10 @@ beautify:
 # Global font settings
 # Don't modify the following settings unless you know how they work
 font:
-    global_font_size: 18px
-    code_font_size: 16px
-    font_family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Lato, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif
-    code_font_family: consolas, 'Courier New', monospace
+    global_font_size: 16px
+    code_font_size: 14px
+    font_family: '"Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
+    code_font_family: '"JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace'
 
 # Font settings for the site title and site subtitle
 blog_title_font:
@@ -1022,8 +1018,8 @@ snackbar:
     enable: true
     position: bottom-left
     # The background color of Toast Notification in light mode and dark mode
-    bg_light: "#49b1f5"
-    bg_dark: "#1f1f1f"
+    bg_light: "#171b24"
+    bg_dark: "#171b24"
 
 # Instant.page
 # https://instant.page/

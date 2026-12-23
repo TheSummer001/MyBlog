@@ -13,25 +13,22 @@ mixin indexPostUI()
     if isTaxonomyArchive
       header.taxonomy-archive-heading
         .taxonomy-archive-heading__copy
-          span.post-section-kicker= isTagArchive ? 'SIGNAL LABEL' : 'TOPIC CHANNEL'
+          span.post-section-kicker= isTagArchive ? 'TAG' : 'CATEGORY'
           h1
             span= isTagArchive ? '标签：' : '分类：'
             strong= taxonomyName
           p
             span.taxonomy-archive-heading__count= taxonomyCount
-            |  篇文章正在此频道中持续归档
+            |  篇文章
         a.taxonomy-archive-heading__back(href=url_for(taxonomyRoot))
-          i(class=isTagArchive ? 'fas fa-tags' : 'fas fa-folder-open')
-          span= isTagArchive ? '查看全部标签' : '查看全部分类'
+          span= isTagArchive ? '全部标签' : '全部分类'
     else
       .post-section-heading
         .post-section-heading__copy
-          span.post-section-kicker RECENT LOGS
-          h2 最近更新
-          p 按时间持续整理的技术实践与问题复盘
+          h2 最新文章
         a.post-section-heading__link(href=url_for('/archives/'))
           span 全部文章
-          i.fas.fa-arrow-right
+          span(aria-hidden='true') →
     .recent-post-items
       each article, index in page.posts.data
         .recent-post-item
@@ -39,29 +36,17 @@ mixin indexPostUI()
           - const title = article.title || _p('no_title')
           - const leftOrRight = indexLayout === 3 ? (index % 2 === 0 ? 'left' : 'right') : (indexLayout === 2 ? 'right' : '')
           - const post_cover = article.cover
-          - const no_cover = article.cover === false || !theme.cover.index_enable ? 'no-cover' : ''
+          - const has_cover = Boolean(post_cover && theme.cover.index_enable)
+          - const no_cover = !has_cover ? 'no-cover' : ''
 
-          if post_cover && theme.cover.index_enable
+          if has_cover
             .post_cover(class=leftOrRight)
               a(href=url_for(link) title=title)
                 if article.cover_type === 'img'
                   img.post-bg(src=url_for(post_cover) onerror=`this.onerror=null;this.src='${url_for(theme.error_img.post_page)}'` alt=title)
                 else
                   div.post-bg(style=`background: ${post_cover}`)
-          else if theme.cover.index_enable
-            - const visualLabel = article.tags && article.tags.data.length ? article.tags.data[0].name : (article.categories && article.categories.data.length ? article.categories.data[0].name : 'TECH')
-            - const visualText = String(visualLabel).toLowerCase()
-            - const visualIcon = /mysql|redis|elastic|数据库/.test(visualText) ? 'fas fa-database' : (/go|kube|云原生/.test(visualText) ? 'fas fa-cubes' : (/java|spring|vue|前端/.test(visualText) ? 'fas fa-code' : 'fas fa-terminal'))
-            .post_cover.tech-cover(class=`tech-cover--${index % 4}`)
-              a(href=url_for(link) title=title aria-label=title)
-                .tech-cover__mesh
-                i(class=visualIcon)
-                span=visualLabel
           .recent-post-info(class=no_cover)
-            a.article-title(href=url_for(link) title=title)
-              if globalPageType === 'home' && (article.top || article.sticky > 0)
-                i.fas.fa-thumbtack.sticky
-              = title
             .article-meta-wrap
               if theme.post_meta.page.date_type
                 span.post-meta-date
@@ -83,7 +68,7 @@ mixin indexPostUI()
                     time(datetime=date_xml(article[date_type]) title=date_title + ' ' + full_date(article[date_type]))= date(article[date_type], config.date_format)
               if theme.post_meta.page.categories && article.categories.data.length > 0
                 span.article-meta
-                  span.article-meta-separator |
+                  span.article-meta-separator ·
                   each item, index in article.categories.data
                     i.fas.fa-inbox
                     a(href=url_for(item.path)).article-meta__categories #[=item.name]
@@ -92,7 +77,7 @@ mixin indexPostUI()
               mixin countBlockInIndex
                 - needLoadCountJs = true
                 span.article-meta
-                  span.article-meta-separator |
+                  span.article-meta-separator ·
                   i.fas.fa-comments
                   if block
                     block
@@ -134,6 +119,16 @@ mixin indexPostUI()
                         span.artalk-count(data-page-key=url_for(link))
                           i.fa-solid.fa-spinner.fa-spin
 
+            a.article-title(href=url_for(link) title=title)
+              if globalPageType === 'home' && (article.top || article.sticky > 0)
+                i.fas.fa-thumbtack.sticky
+              = title
+
+            //- Display the article introduction on homepage
+            - const content = postDesc(article)
+            if content
+              .content!=content
+
             if theme.post_meta.page.tags && article.tags.length > 0
               nav.article-tag-list(aria-label='文章标签')
                 each item in article.tags.data
@@ -143,17 +138,11 @@ mixin indexPostUI()
                     href=url_for(item.path)
                     aria-current=isCurrentTag ? 'page' : false
                   )
-                    span.article-tag-chip__signal(aria-hidden='true')
                     span= item.name
                 if article.tags.data.length > 3
                   span.article-tag-overflow(
                     aria-label=`另有 ${article.tags.data.length - 3} 个标签`
                   )= `+${article.tags.data.length - 3}`
-
-            //- Display the article introduction on homepage
-            - const content = postDesc(article)
-            if content
-              .content!=content
 
         if theme.ad && theme.ad.index
           if (index + 1) % 3 === 0
